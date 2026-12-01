@@ -33,7 +33,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     `- [Blog](${absolute("/blog/")}): every post, newest first.`,
     `- [Storyboard](${absolute("/storyboard/")}): production board in story order (plates / keyframes / cells). Purpose unknown → help; nature lane finished; sticky situation and help waiting; gold roof and cliff-down cut. Status: Finished, Parked, Waiting, Cut.`,
-    `- [Stage](${absolute("/stage/")}): real-time shoot prototype. Eight board shots play as blocks with one rig that holds the body lock. The frames are not the locked film.`,
+    `- [Stage](${absolute("/stage/")}): real-time shoot prototype. Seven board shots play as blocks with one rig that holds the body lock. The frames are not the locked film.`,
     `- [Tags](${absolute("/tags/")}): ${tags.map((t) => t.name).join(", ")}.`,
     `- [About](${absolute("/about/")}): about Team Rust Boy AI and this site.`,
     "",

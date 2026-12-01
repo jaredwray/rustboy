@@ -1,5 +1,5 @@
 /*
- * The eight engine shots.
+ * The seven engine shots.
  *
  * Each shot joins one row of the public board by `n`. The page reads the board
  * sentence and the still link from that row. This file holds only the engine
@@ -11,6 +11,8 @@
 
 import type { BoardRow } from "../../pages/_storyboard-board";
 
+import { BODY_LOCK } from "./lock";
+
 export type SetId =
   | "keep-exterior"
   | "hall"
@@ -18,7 +20,6 @@ export type SetId =
   | "stair-well"
   | "threshold"
   | "rain-coast"
-  | "fox-rocks"
   | "morning-coast";
 
 export type Vec3 = readonly [number, number, number];
@@ -247,34 +248,6 @@ export const SHOTS: readonly Shot[] = [
     lightning: [],
   },
   {
-    n: "18",
-    plate: "kf21q2b-fox",
-    set: "fox-rocks",
-    duration: 6,
-    camera: {
-      lens: 170,
-      keys: [
-        { t: 0, pos: [-0.3, 1.05, 30], look: [-0.2, 0.62, 2] },
-        { t: 1, pos: [0.2, 1.05, 30], look: [-0.12, 0.62, 2] },
-      ],
-    },
-    // The fox is 8.7 units from him. That is about ten yards.
-    rustboy: {
-      action: "stand",
-      at: [-1.7, 0, 2.2],
-      yaw: 12,
-      gaze: [
-        { t: 0, at: [-1.3, 1.0, 9] },
-        { t: 0.3, at: [1.0, 0.45, 10.5] },
-        { t: 1, at: [1.0, 0.45, 10.5] },
-      ],
-    },
-    fox: { at: [1.0, 0, 10.5], yaw: -112 },
-    petrel: null,
-    rain: 0,
-    lightning: [],
-  },
-  {
     n: "29",
     plate: "kf25j-horizon",
     set: "morning-coast",
@@ -300,12 +273,17 @@ export function fovOfLens(lens: number): number {
   return (2 * Math.atan(gateHeight / 2 / lens) * 180) / Math.PI;
 }
 
+/** A board line that gives the fox four legs. The rig lock does not. */
+const FOUR_LEGS = /four-legged|four legs/i;
+
 /**
- * The build calls this function. It throws if a shot is not on the board, or
- * if the plate id of a shot does not agree with the board.
+ * The build calls this function.
+ * It throws when a shot is not on the board.
+ * It throws when the plate id does not match the board.
+ * It throws when the line says the fox has four legs.
  */
 export function assertShotsOnBoard(
-  rows: readonly Pick<BoardRow, "n" | "plate">[],
+  rows: readonly Pick<BoardRow, "n" | "plate" | "happens">[],
 ): void {
   const byNumber = new Map(rows.map((row) => [row.n, row]));
   const seen = new Set<string>();
@@ -323,6 +301,11 @@ export function assertShotsOnBoard(
     if (row.plate !== shot.plate) {
       throw new Error(
         `Engine shot ${shot.n} has plate "${shot.plate}". The board has "${row.plate}".`,
+      );
+    }
+    if (BODY_LOCK.foxLegs === 3 && FOUR_LEGS.test(row.happens)) {
+      throw new Error(
+        `Engine shot ${shot.n} says the fox has four legs. The rig lock is three legs.`,
       );
     }
   }

@@ -1,5 +1,5 @@
 /*
- * The stage world: eight sets, the sky, the sea, the rain, the lightning and
+ * The stage world: seven sets, the sky, the sea, the rain, the lightning and
  * the lights.
  *
  * One set shows at a time. The world builds a set the first time a shot needs it.
@@ -313,49 +313,6 @@ export const LOOKS: Record<SetId, Look> = {
     bloom: 0.3,
     near: 0.08,
     far: 1500,
-  },
-  "fox-rocks": {
-    skyVisible: true,
-    sky: {
-      top: "#161a1e",
-      horizon: "#4f585f",
-      ground: "#131514",
-      cloudDark: "#121518",
-      cloudLight: "#5d676f",
-      clear: 0.2,
-      gap: 0,
-      scale: 1.2,
-      stretch: 1.3,
-      drift: 0.015,
-      sun: [0.3, 0.5, -0.8],
-      sunColor: "#b8c2ca",
-      disc: 0,
-      discSize: 1,
-      glow: 0.15,
-      glowTight: 3,
-    },
-    fog: { color: "#414a50", density: 0.006 },
-    hemi: { sky: "#93a0ac", ground: "#2e302b", intensity: 1.3 },
-    key: {
-      color: "#c3ccd6",
-      intensity: 1.9,
-      from: [0.5, 0.6, 0.62],
-      target: [0, 0.5, 6],
-      extent: 9,
-    },
-    sea: {
-      level: -0.5,
-      deep: "#0c1114",
-      chop: 0.5,
-      slope: 1.2,
-      shine: 60,
-      glint: 0.3,
-    },
-    env: 0.9,
-    exposure: 0.95,
-    bloom: 0.3,
-    near: 0.3,
-    far: 2000,
   },
   "morning-coast": {
     skyVisible: true,
@@ -2375,61 +2332,6 @@ function buildRainCoast(time: { value: number }): SetHandle {
   return { group };
 }
 
-/** The two marks of the fox shot: Rustboy, then the fox. */
-const FOX_MARKS: readonly (readonly [number, number])[] = [
-  [-1.7, 2.2],
-  [1.0, 10.5],
-];
-
-function buildFoxRocks(): SetHandle {
-  const group = new Group();
-  const shelf = wetRock(0.7, 0.55);
-  const weed = surfaceMaterial({
-    base: "#262a1d",
-    dark: "#0b0d08",
-    tint: "#3a3a20",
-    scale: 4,
-    roughness: 0.6,
-    metalness: 0,
-    bump: 0.02,
-    wet: 0.7,
-    space: "world",
-  });
-  const markDistance = (x: number, z: number): number =>
-    Math.min(...FOX_MARKS.map(([mx, mz]) => Math.hypot(x - mx, z - mz)));
-  const sheetZ = -40;
-  // The ground is level at the two marks, so the feet touch it.
-  const land = (x: number, z: number): number => {
-    const edge = smooth(-125, -145, z);
-    const calm = 0.1 + 0.9 * smooth(1.5, 7, markDistance(x, z));
-    return (fbm2(x * 0.15 + 2, z * 0.15 + 6, 3) - 0.45) * 0.14 * calm - edge * 3;
-  };
-  const sheet = groundSheet(400, 160, (x, z) => land(x, z + sheetZ), shelf);
-  sheet.position.z = sheetZ;
-  group.add(sheet);
-
-  // Low weed and stones on the shelf.
-  const random = seeded(77);
-  const mounds = new Batch();
-  const stones = new Batch();
-  for (let i = 0; i < 520; i += 1) {
-    const x = (random() - 0.5) * 70;
-    const z = 26 - random() ** 1.3 * 130;
-    if (markDistance(x, z) < 1.1) continue;
-    const r = 0.25 + random() * 0.8;
-    const y = land(x, z);
-    if (random() < 0.7) {
-      mounds.add(x, y + 0.01, z, r, 0.05 + random() * 0.09, r * (0.6 + random() * 0.6), random() * 6);
-    } else {
-      stones.add(x, y + r * 0.1, z, r * 0.6, r * 0.35, r * 0.6, random() * 6);
-    }
-  }
-  group.add(mounds.build(rockGeometry(5, 2), weed));
-  group.add(stones.build(rockGeometry(9, 2), shelf));
-
-  return { group };
-}
-
 /** The fox mark of the horizon shot. shots.ts has the same point. */
 const MORNING_FOX = [2.0, -8.5] as const;
 
@@ -2532,7 +2434,6 @@ export function createWorld(renderer: WebGLRenderer): World {
     "stair-well": buildStairWell,
     threshold: () => buildThreshold(time),
     "rain-coast": () => buildRainCoast(time),
-    "fox-rocks": buildFoxRocks,
     "morning-coast": () => buildMorningCoast(time),
   };
   const sets = new Map<SetId, SetHandle>();

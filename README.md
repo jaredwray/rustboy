@@ -114,11 +114,11 @@ The page reads the collection via `getCollection("storyboard")` in [`src/pages/s
 
 ## Stage
 
-[`/stage`](https://rustboy.ai/stage/) is a real-time shoot prototype. It plays eight shots from the board in a 16:9 gate with three.js.
+[`/stage`](https://rustboy.ai/stage/) is a real-time shoot prototype. It plays seven shots from the board in a 16:9 gate with three.js.
 
 - The frames are blocks. A block shows the set, the light, the camera and the pose. A block is not the locked film.
 - One rig makes Rustboy, the fox and the petrel for each shot. [`src/scripts/stage/lock.ts`](src/scripts/stage/lock.ts) holds the body lock. The engine stops if the rig does not agree with the lock.
-- [`src/scripts/stage/shots.ts`](src/scripts/stage/shots.ts) holds the eight shots. Each shot joins one board row by its number. `pnpm build` fails if a shot is not on the board.
+- [`src/scripts/stage/shots.ts`](src/scripts/stage/shots.ts) holds the seven shots. Each shot joins one board row by its number. `pnpm build` fails if a shot is not on the board, or if its line says the fox has four legs. Board row 18 says four legs, so that row is not a stage shot. The horizon shot still shows the fox.
 - Media still lives on `media.rustboy.ai`. The page shows the board still in an `img` element next to the gate. The stage makes its surfaces in code, so the repository holds no texture file.
 - Only `/stage` loads three.js.
 
