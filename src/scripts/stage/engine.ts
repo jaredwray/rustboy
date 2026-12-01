@@ -143,7 +143,7 @@ function opticWake(u: number, from: number, to: number): number {
 /**
  * Picks a color target the context can draw.
  * Half float keeps the optic bright for the bloom.
- * A byte target is the fallback.
+ * A byte target is the fallback, and that path has no bloom.
  * The function throws when no target is complete.
  */
 function colorTarget(renderer: WebGLRenderer): WebGLRenderTarget {
@@ -218,9 +218,13 @@ export function createStage(options: StageOptions): Stage {
   const camera = new PerspectiveCamera(40, ASPECT, 0.1, 1000);
 
   const composer = new EffectComposer(renderer, target);
-  const bloom = new UnrealBloomPass(new Vector2(1, 1), 0.4, BLOOM_RADIUS, BLOOM_THRESHOLD);
+  // UnrealBloomPass builds half-float targets. Skip it on a byte target.
+  const bloom =
+    target.texture.type === HalfFloatType
+      ? new UnrealBloomPass(new Vector2(1, 1), 0.4, BLOOM_RADIUS, BLOOM_THRESHOLD)
+      : null;
   composer.addPass(new RenderPass(world.scene, camera));
-  composer.addPass(bloom);
+  if (bloom) composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
   let shot: Shot = SHOTS[0];
@@ -540,7 +544,7 @@ export function createStage(options: StageOptions): Stage {
     camera.far = look.far;
     camera.updateProjectionMatrix();
     renderer.toneMappingExposure = look.exposure;
-    bloom.strength = look.bloom;
+    if (bloom) bloom.strength = look.bloom;
 
     if (start) play();
     else requestFrame();
@@ -606,7 +610,7 @@ export function createStage(options: StageOptions): Stage {
     canvas.removeEventListener("webglcontextlost", onContextLost);
     canvas.removeEventListener("webglcontextrestored", requestFrame);
     world.dispose();
-    bloom.dispose();
+    bloom?.dispose();
     composer.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
