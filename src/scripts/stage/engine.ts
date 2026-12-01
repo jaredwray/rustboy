@@ -13,6 +13,7 @@ import {
   ACESFilmicToneMapping,
   HalfFloatType,
   PerspectiveCamera,
+  UnsignedByteType,
   Vector2,
   Vector3,
   WebGLRenderTarget,
@@ -139,6 +140,32 @@ function opticWake(u: number, from: number, to: number): number {
   return clamp01(hold + pulse);
 }
 
+/**
+ * Picks a color target the context can draw.
+ * Half float keeps the optic bright for the bloom.
+ * A byte target is the fallback.
+ * The function throws when no target is complete.
+ */
+function colorTarget(renderer: WebGLRenderer): WebGLRenderTarget {
+  const gl = renderer.getContext();
+  const options = [
+    { type: HalfFloatType, samples: 4 },
+    { type: HalfFloatType, samples: 0 },
+    { type: UnsignedByteType, samples: 0 },
+  ];
+
+  for (const option of options) {
+    const target = new WebGLRenderTarget(4, 4, option);
+    renderer.setRenderTarget(target);
+    const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    renderer.setRenderTarget(null);
+    if (complete) return target;
+    target.dispose();
+  }
+
+  throw new Error("This browser cannot draw the stage.");
+}
+
 function takeType(): string | null {
   if (typeof MediaRecorder === "undefined") return null;
   const types = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
@@ -175,18 +202,22 @@ export function createStage(options: StageOptions): Stage {
   });
   renderer.toneMapping = ACESFilmicToneMapping;
 
+  let target: WebGLRenderTarget;
+  try {
+    target = colorTarget(renderer);
+  } catch (error) {
+    renderer.dispose();
+    renderer.forceContextLoss();
+    throw error;
+  }
+
   const world = createWorld(renderer);
   petrel.root.scale.setScalar(PETREL_SCALE);
   world.scene.add(rustboy.root, fox.root, petrel.root);
 
   const camera = new PerspectiveCamera(40, ASPECT, 0.1, 1000);
 
-  // The colour stays in half floats until the last pass, so the bloom reads
-  // the true brightness of the optic.
-  const composer = new EffectComposer(
-    renderer,
-    new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 }),
-  );
+  const composer = new EffectComposer(renderer, target);
   const bloom = new UnrealBloomPass(new Vector2(1, 1), 0.4, BLOOM_RADIUS, BLOOM_THRESHOLD);
   composer.addPass(new RenderPass(world.scene, camera));
   composer.addPass(bloom);
