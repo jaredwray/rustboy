@@ -285,6 +285,10 @@ const stillAlt = (plate: string) => `Storyboard still for plate ${plate}`;
         throw error;
       }
 
+      // A failed mount sets still mode. A later mount must clear it.
+      root.dataset.mode = "stage";
+      notice.hidden = true;
+      showReference(current);
       setText(lockLine, `The rig check found: ${stage.lock}.`);
       takeButton.hidden = !stage.canRecord;
       stage.select(current.dataset.stageShot ?? "", !reducedMotion.matches);
