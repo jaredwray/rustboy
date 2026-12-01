@@ -112,6 +112,16 @@ pnpm exec wrangler r2 object put rustboy-media/stills/ship/kf21-fox.b.png \
 
 The page reads the collection via `getCollection("storyboard")` in [`src/pages/storyboard.astro`](src/pages/storyboard.astro). Schema lives in [`src/content.config.ts`](src/content.config.ts).
 
+## Stage
+
+[`/stage`](https://rustboy.ai/stage/) is a real-time shoot prototype. It plays eight shots from the board in a 16:9 gate with three.js.
+
+- The frames are blocks. A block shows the set, the light, the camera and the pose. A block is not the locked film.
+- One rig makes Rustboy, the fox and the petrel for each shot. [`src/scripts/stage/lock.ts`](src/scripts/stage/lock.ts) holds the body lock. The engine stops if the rig does not agree with the lock.
+- [`src/scripts/stage/shots.ts`](src/scripts/stage/shots.ts) holds the eight shots. Each shot joins one board row by its number. `pnpm build` fails if a shot is not on the board.
+- Media still lives on `media.rustboy.ai`. The page shows the board still in an `img` element next to the gate. The stage makes its surfaces in code, so the repository holds no texture file.
+- Only `/stage` loads three.js.
+
 ## Pull request checks
 
 [`.github/workflows/ci.yaml`](.github/workflows/ci.yaml) runs on every pull request and on `main`:

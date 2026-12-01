@@ -1,0 +1,326 @@
+---
+import "../styles/stage.css";
+
+import PageHeader from "../components/PageHeader.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONTINUITY_LINE } from "../scripts/stage/lock";
+import { SHOTS, assertShotsOnBoard } from "../scripts/stage/shots";
+import { boardRows, isLink } from "./_storyboard-board";
+
+// The build stops here if an engine shot is not on the board.
+assertShotsOnBoard(boardRows);
+
+const description =
+  "A real-time stage for RUSTBOY. Eight shots from the storyboard play as blocks, and one rig holds the body lock on each plate.";
+
+const lede =
+  "This page is a real-time stage. The team can block a future shoot here. One rig holds the body lock on each plate. The storyboard still for each plate is next to the gate. These frames are not the locked film.";
+
+const rowByNumber = new Map(boardRows.map((row) => [row.n, row]));
+
+const shots = SHOTS.map((shot) => {
+  const row = rowByNumber.get(shot.n);
+  if (!row) {
+    throw new Error(`Engine shot ${shot.n} is not on the board.`);
+  }
+  return {
+    n: shot.n,
+    plate: shot.plate,
+    sentence: row.happens,
+    still: isLink(row.still) ? row.still.href : null,
+  };
+});
+
+const first = shots[0];
+const stillAlt = (plate: string) => `Storyboard still for plate ${plate}`;
+---
+
+<BaseLayout title="Stage" description={description}>
+  <div class="wrap">
+    <PageHeader eyebrow="Prototype" title="Stage" lede={lede} />
+
+    <div class="stage" data-stage data-mode="stage" data-camera="gate">
+      <div class="stage__main">
+        <div class="stage__gate">
+          <canvas
+            class="stage__canvas"
+            data-stage-canvas
+            role="img"
+            aria-label="Real-time stage"></canvas>
+          <img
+            class="stage__gate-still"
+            data-stage-gate-still
+            src={first.still}
+            alt={stillAlt(first.plate)}
+            width="1920"
+            height="1080"
+            decoding="async"
+            hidden
+          />
+          <div class="stage__grain" aria-hidden="true"></div>
+          <div class="stage__vignette" aria-hidden="true"></div>
+        </div>
+
+        <p class="stage__notice" data-stage-notice role="status" hidden></p>
+        <noscript>
+          <p class="stage__notice">The stage needs JavaScript.</p>
+        </noscript>
+
+        <div class="stage__controls" data-stage-controls>
+          <button class="stage__button" type="button" data-stage-play>
+            Play
+          </button>
+          <button class="stage__button" type="button" data-stage-back disabled>
+            Back to gate
+          </button>
+          <button class="stage__button" type="button" data-stage-save>
+            Save still
+          </button>
+          <button class="stage__button" type="button" data-stage-take hidden>
+            Record take
+          </button>
+          <p class="stage__status" data-stage-status></p>
+        </div>
+
+        <p class="stage__hint" data-stage-hint>
+          Pause, then drag to orbit and turn the wheel to dolly. The orbit can
+          show his face on the threshold plate.
+        </p>
+      </div>
+
+      <aside class="stage__side" aria-label="Shots and board reference">
+        <section class="stage__panel">
+          <h2 class="label">Shots</h2>
+          <ol class="stage__shots">
+            {
+              shots.map((shot, index) => (
+                <li>
+                  <button
+                    class="stage__shot"
+                    type="button"
+                    data-stage-shot={shot.n}
+                    data-plate={shot.plate}
+                    data-sentence={shot.sentence}
+                    data-still={shot.still ?? ""}
+                    aria-pressed={index === 0 ? "true" : "false"}
+                  >
+                    <span class="stage__shot-n">{shot.n}</span>
+                    <span class="stage__shot-plate">{shot.plate}</span>
+                  </button>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        <section class="stage__panel">
+          <h2 class="label">Board still</h2>
+          <figure class="stage__reference">
+            <img
+              class="stage__reference-still"
+              data-stage-still
+              src={first.still}
+              alt={stillAlt(first.plate)}
+              width="1920"
+              height="1080"
+              decoding="async"
+              hidden={first.still === null}
+            />
+            <p
+              class="stage__reference-missing"
+              data-stage-no-still
+              hidden={first.still !== null}
+            >
+              The still for this plate is not online.
+            </p>
+            <figcaption class="stage__reference-caption">
+              <span data-stage-sentence>{first.sentence}</span>
+              <a data-stage-board href={`/storyboard#shot-${first.n}`}>
+                Board row {first.n}
+              </a>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="stage__panel">
+          <h2 class="label">Continuity</h2>
+          <p class="stage__continuity">{CONTINUITY_LINE}</p>
+          <p class="stage__lock" data-stage-lock></p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import type { Stage, StageState } from "../scripts/stage/engine";
+
+  const NO_WEBGL2 = "This browser has no WebGL2. The stage needs it.";
+
+  function hasWebGL2(): boolean {
+    try {
+      const context = document.createElement("canvas").getContext("webgl2");
+      if (!context) return false;
+      context.getExtension("WEBGL_lose_context")?.loseContext();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function boot(root: HTMLElement): void {
+    const pick = <T extends HTMLElement>(selector: string): T => {
+      const found = root.querySelector<T>(selector);
+      if (!found) throw new Error(`The stage page has no ${selector}.`);
+      return found;
+    };
+
+    let canvas = pick<HTMLCanvasElement>("[data-stage-canvas]");
+    const gateStill = pick<HTMLImageElement>("[data-stage-gate-still]");
+    const notice = pick<HTMLElement>("[data-stage-notice]");
+    const playButton = pick<HTMLButtonElement>("[data-stage-play]");
+    const backButton = pick<HTMLButtonElement>("[data-stage-back]");
+    const saveButton = pick<HTMLButtonElement>("[data-stage-save]");
+    const takeButton = pick<HTMLButtonElement>("[data-stage-take]");
+    const status = pick<HTMLElement>("[data-stage-status]");
+    const reference = pick<HTMLImageElement>("[data-stage-still]");
+    const noStill = pick<HTMLElement>("[data-stage-no-still]");
+    const sentence = pick<HTMLElement>("[data-stage-sentence]");
+    const boardLink = pick<HTMLAnchorElement>("[data-stage-board]");
+    const lockLine = pick<HTMLElement>("[data-stage-lock]");
+    const shotButtons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-stage-shot]"),
+    );
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let stage: Stage | null = null;
+    let playing = false;
+    let current = shotButtons[0];
+    // Each mount and each unmount gets a new number.
+    let pass = 0;
+
+    const setText = (element: HTMLElement, text: string): void => {
+      if (element.textContent !== text) element.textContent = text;
+    };
+
+    const showReference = (button: HTMLButtonElement): void => {
+      const n = button.dataset.stageShot ?? "";
+      const plate = button.dataset.plate ?? "";
+      const still = button.dataset.still ?? "";
+      current = button;
+
+      for (const other of shotButtons) {
+        other.setAttribute("aria-pressed", String(other === button));
+      }
+      setText(sentence, button.dataset.sentence ?? "");
+      setText(boardLink, `Board row ${n}`);
+      boardLink.href = `/storyboard#shot-${n}`;
+
+      for (const image of [reference, gateStill]) {
+        if (still === "") {
+          image.removeAttribute("src");
+        } else if (image.getAttribute("src") !== still) {
+          image.src = still;
+        }
+        image.alt = `Storyboard still for plate ${plate}`;
+      }
+      reference.hidden = still === "";
+      noStill.hidden = still !== "";
+      gateStill.hidden = still === "" || root.dataset.mode !== "still";
+    };
+
+    /** The gate shows the board still when the stage cannot run. */
+    const showStillOnly = (message: string): void => {
+      root.dataset.mode = "still";
+      notice.textContent = message;
+      notice.hidden = false;
+      showReference(current);
+    };
+
+    const onState = (state: StageState): void => {
+      playing = state.playing;
+      setText(playButton, state.playing ? "Pause" : "Play");
+      setText(takeButton, state.recording ? "Stop take" : "Record take");
+      backButton.disabled = !state.free;
+      root.dataset.camera = state.playing ? "gate" : "orbit";
+      setText(
+        status,
+        [
+          `${state.n} ${state.plate}`,
+          `${state.time.toFixed(1)} s of ${state.duration.toFixed(1)} s`,
+          state.free ? "free camera" : "gate",
+          ...(state.recording ? ["take"] : []),
+        ].join(" · "),
+      );
+    };
+
+    const unmount = (): void => {
+      pass += 1;
+      if (!stage) return;
+      stage.dispose();
+      stage = null;
+      playing = false;
+      // The old canvas has no context now. A new mount needs a new canvas.
+      const next = canvas.cloneNode(false) as HTMLCanvasElement;
+      canvas.replaceWith(next);
+      canvas = next;
+    };
+
+    const mount = async (): Promise<void> => {
+      if (stage) return;
+      pass += 1;
+      const mine = pass;
+
+      if (!hasWebGL2()) {
+        showStillOnly(NO_WEBGL2);
+        return;
+      }
+
+      try {
+        const { createStage } = await import("../scripts/stage/engine");
+        if (mine !== pass) return;
+        stage = createStage({ canvas, onState });
+      } catch (error) {
+        showStillOnly(error instanceof Error ? error.message : NO_WEBGL2);
+        throw error;
+      }
+
+      setText(lockLine, `The rig check found: ${stage.lock}.`);
+      takeButton.hidden = !stage.canRecord;
+      stage.select(current.dataset.stageShot ?? "", !reducedMotion.matches);
+    };
+
+    for (const button of shotButtons) {
+      button.addEventListener("click", () => {
+        showReference(button);
+        const n = button.dataset.stageShot ?? "";
+        const plate = button.dataset.plate ?? "";
+        // The first visit to a set builds it on the main thread.
+        // Paint the new row first.
+        // Then build the set.
+        setText(status, `${n} ${plate} · the set loads`);
+        window.setTimeout(() => {
+          stage?.select(n, !reducedMotion.matches);
+        }, 32);
+      });
+    }
+    playButton.addEventListener("click", () => {
+      if (playing) stage?.pause();
+      else stage?.play();
+    });
+    backButton.addEventListener("click", () => stage?.backToGate());
+    saveButton.addEventListener("click", () => stage?.saveStill());
+    takeButton.addEventListener("click", () => stage?.toggleTake());
+
+    window.addEventListener("pagehide", unmount);
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) void mount();
+    });
+    document.addEventListener("astro:before-swap", unmount, { once: true });
+
+    void mount();
+  }
+
+  const root = document.querySelector<HTMLElement>("[data-stage]");
+  if (root) boot(root);
+</script>

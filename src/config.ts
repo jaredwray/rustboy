@@ -57,6 +57,7 @@ export const AUTHOR = {
 export const NAV: NavItem[] = [
   { label: "Notes", href: "/blog" },
   { label: "Storyboard", href: "/storyboard" },
+  { label: "Stage", href: "/stage" },
   { label: "Tags", href: "/tags" },
   { label: "About", href: "/about" },
 ];
