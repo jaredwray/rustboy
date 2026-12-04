@@ -77,7 +77,7 @@ export const boardRows: BoardRow[] = [
   {
     n: "04b",
     plate: "kf05s-sublevel",
-    happens: "He goes looking for Bay 3 and finds the way down flooded, the sign half under black water. The job he was made for is drowned.",
+    happens: "He goes looking for Bay 3 and finds the bay flooded: black water fills the floor below the BAY 3 sign. The job he was made for is drowned.",
     status: "Locked (Captain, on the team's behalf)",
     qc: "Pass with softs",
     still: {
@@ -228,7 +228,7 @@ export const boardRows: BoardRow[] = [
     n: "09",
     plate: "kf10l-sag",
     happens: "Midway, his power dips. He sits with the rain leak, then stands because he can.",
-    status: "QC passed, not yet locked",
+    status: "Locked (Captain, on the team's behalf)",
     qc: "Pass",
     still: {
       label: "still",
@@ -303,7 +303,7 @@ export const boardRows: BoardRow[] = [
     n: "10",
     plate: "kf11l-threshold",
     happens: "The keep door. He steps through and leaves the workshop world behind.",
-    status: "QC passed, not yet locked",
+    status: "Locked (Captain, on the team's behalf)",
     qc: "Pass",
     still: {
       label: "still",
@@ -332,8 +332,8 @@ export const boardRows: BoardRow[] = [
   {
     n: "11",
     plate: "kf14e2-path",
-    happens: "A path that was never printed, just beyond the keep. Weather ahead.",
-    status: "QC passed, not yet locked",
+    happens: "A path that was never printed runs out across a storm sea toward the keep.",
+    status: "Locked (Captain, on the team's behalf)",
     qc: "Pass with softs",
     still: {
       label: "still",
@@ -348,7 +348,7 @@ export const boardRows: BoardRow[] = [
     n: "11b",
     plate: "kf14s-lookback",
     happens:
-      "On the trail, he stops and looks back once at the lit keep he's leaving.",
+      "On the trail, he stops and faces us, the keep small and far behind him, two windows lit.",
     status: "Locked (Captain, on the team's behalf)",
     qc: "Pass with softs",
     still: {
@@ -380,7 +380,7 @@ export const boardRows: BoardRow[] = [
     n: "12",
     plate: "kf15g-rain",
     happens: "Rain hits his crooked chest plate in the open. The weather does not hire him.",
-    status: "QC passed, not yet locked",
+    status: "Locked (Captain, on the team's behalf)",
     qc: "Pass with softs",
     still: {
       label: "still",
@@ -395,7 +395,7 @@ export const boardRows: BoardRow[] = [
     n: "13",
     plate: "kf16h-moss",
     happens: "Soft living green. He touches it, pulls back, then touches it again.",
-    status: "QC passed, not yet locked",
+    status: "Locked (Captain, on the team's behalf)",
     qc: "Pass",
     still: {
       label: "still",
@@ -410,7 +410,7 @@ export const boardRows: BoardRow[] = [
     n: "14",
     plate: "kf17g2-pool",
     happens: "A tide pool, a dish of sky. Something looks back. He leaves it be.",
-    status: "QC passed, not yet locked",
+    status: "Locked (Captain, on the team's behalf)",
     qc: "Pass",
     still: {
       label: "still",
@@ -425,7 +425,7 @@ export const boardRows: BoardRow[] = [
     n: "15",
     plate: "kf18l-grass",
     happens: "Grass lays down and stands up again in the wind. Movement with no motor.",
-    status: "QC passed, not yet locked",
+    status: "Locked (Captain, on the team's behalf)",
     qc: "Pass",
     still: {
       label: "still",
@@ -516,6 +516,16 @@ export const boardRows: BoardRow[] = [
     },
   },
   {
+    n: "16e",
+    plate: "kf20v-nestsettle",
+    happens:
+      "Rustboy lies back on the wet rock, his one green eye lit, a short way from the stick nest. The storm-petrel sits on the nest with a small copper-colored piece at the tip of its bill. The picture is almost still.",
+    status: "QC passed, not yet locked",
+    qc: "Pass with softs",
+    still: "not online yet",
+    clip: "not online yet",
+  },
+  {
     n: "17",
     plate: "kf20g-nest",
     happens: "At the nest ledge the flake is given back. Care without owning.",
@@ -578,7 +588,7 @@ export const boardRows: BoardRow[] = [
   {
     n: "21",
     plate: "kf27c2-mid-stepin-hold",
-    happens: "He pauses mid-step at the edge of the channel water.",
+    happens: "He crouches in the channel water beside a dark bird on a stick nest, the fox on the rock to the right.",
     status: "QC passed, not yet locked",
     qc: "Pass",
     still: "—",
