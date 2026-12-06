@@ -559,7 +559,7 @@ export const boardRows: BoardRow[] = [
     n: "19",
     plate: "kf22n-lee",
     happens: "A squall. Fox, robot and petrel share the same rock shelter out of the wind.",
-    status: "r3 FAIL, stopped, r4 spec ready",
+    status: "r4 to r7 own-check FAIL, stopped",
     qc: "Pass",
     still: {
       label: "still",
@@ -631,7 +631,7 @@ export const boardRows: BoardRow[] = [
     n: "24",
     plate: "kf27c2-path-open",
     happens: "He holds the scrap clear so the fox can reach high ground.",
-    status: "r2 QC HOLD, retry Dec 6",
+    status: "r3 and r4 QC HOLD, stopped",
     qc: "Pass with softs",
     still: {
       label: "still",
