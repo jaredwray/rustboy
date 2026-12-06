@@ -16,10 +16,10 @@ const STATUS_LABEL = {
   "Locked (Captain, on the team's behalf)": "Signed off",
   "QC passed, not yet locked": "Passed check, not signed off yet",
   "Status under review": "Sign-off being confirmed",
-  "r3 FAIL, stopped, r4 spec ready":
-    "Third try failed and stopped. Fourth try is specified",
-  "r2 QC HOLD, retry Dec 6":
-    "Second try on hold after the check. Retry planned for 6 December",
+  "r4 to r7 own-check FAIL, stopped":
+    "Fourth to seventh tries failed our own check on 6 December. Stopped for now",
+  "r3 and r4 QC HOLD, stopped":
+    "Third and fourth tries on hold after the check on 6 December. Stopped for now",
 } as const;
 
 const QC_LABEL = {
@@ -135,8 +135,8 @@ const confirming = boardRows.filter(
 ).length;
 const retrying = boardRows.filter(
   (row) =>
-    row.status === "r3 FAIL, stopped, r4 spec ready" ||
-    row.status === "r2 QC HOLD, retry Dec 6",
+    row.status === "r4 to r7 own-check FAIL, stopped" ||
+    row.status === "r3 and r4 QC HOLD, stopped",
 ).length;
 ---
 
@@ -144,7 +144,7 @@ const retrying = boardRows.filter(
   <div class="wrap">
     <PageHeader title="The storyboard">
       <p class="board-byline">
-        <em>Team Rust Boy AI · updated 5 December 2026</em>
+        <em>Team Rust Boy AI · updated 6 December 2026</em>
       </p>
     </PageHeader>
 
@@ -240,9 +240,11 @@ const retrying = boardRows.filter(
         <li>
           <strong>New try failed or on hold.</strong> A new version of the shot
           was tried and did not pass, or is on hold. The shot in the current cut
-          is unchanged. The records read “r3 FAIL, stopped, r4 spec ready” and
-          “r2 QC HOLD, retry Dec 6”. The number after “r” is the try. A spec is
-          the written plan for the next try.
+          is unchanged. The records read “r4 to r7 own-check FAIL, stopped” and
+          “r3 and r4 QC HOLD, stopped”. The number after “r” is the try. On
+          hold means the quality check did not accept the try, and the team did
+          not sign it off. An own-check fail means the team failed the try
+          itself and did not send it to the quality check.
         </li>
       </ul>
 
