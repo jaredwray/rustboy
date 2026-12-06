@@ -456,10 +456,16 @@ export const boardRows: BoardRow[] = [
     n: "16",
     plate: "kf19j-petrel",
     happens: "A storm-petrel pecks a copper flake from his chest plate and flies off with it.",
-    status: "LOCK, Captain decision, Jared may override",
+    status: "Locked (Captain, on the team's behalf)",
     qc: "Pass with softs",
-    still: "not online yet",
-    clip: "not online yet",
+    still: {
+      label: "still",
+      href: "https://media.rustboy.ai/stills/kf19j-petrel-r6.png",
+    },
+    clip: {
+      label: "clip",
+      href: "https://media.rustboy.ai/clips/ship/kf19j-petrel-r6.mp4",
+    },
   },
   {
     n: "16b",

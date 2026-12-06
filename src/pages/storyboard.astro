@@ -16,8 +16,6 @@ const STATUS_LABEL = {
   "Locked (Captain, on the team's behalf)": "Signed off",
   "QC passed, not yet locked": "Passed check, not signed off yet",
   "Status under review": "Sign-off being confirmed",
-  "LOCK, Captain decision, Jared may override":
-    "Signed off (Captain's decision, Jared may override). Not in the current cut yet",
   "r3 FAIL, stopped, r4 spec ready":
     "Third try failed and stopped. Fourth try is specified",
   "r2 QC HOLD, retry Dec 6":
@@ -127,9 +125,7 @@ function missingClip(cell: BoardCell): string {
 const notInCutYet = new Set(["16"]);
 
 const signedOff = boardRows.filter(
-  (row) =>
-    row.status === "Locked (Captain, on the team's behalf)" ||
-    row.status === "LOCK, Captain decision, Jared may override",
+  (row) => row.status === "Locked (Captain, on the team's behalf)",
 ).length;
 const passed = boardRows.filter(
   (row) => row.status === "QC passed, not yet locked",
@@ -226,10 +222,9 @@ const retrying = boardRows.filter(
           <strong>Signed off.</strong> Approved on the team's behalf. It can
           still be reopened. The record reads “Locked (Captain, on the team's
           behalf)”. The Captain makes that call for the team when the day's
-          review ends with no objection. One shot, 16, reads “LOCK, Captain
-          decision, Jared may override”: the Captain made that call on the
-          team's behalf, and Jared may reverse it. That take is not in the
-          current cut yet.
+          review ends with no objection. Shot 16 was signed off by the
+          Captain on the team's behalf and can still be changed. That take
+          is not in the current cut yet.
         </li>
         <li>
           <strong>Passed check, not signed off yet.</strong> The shot passed
@@ -314,7 +309,12 @@ const retrying = boardRows.filter(
                       </td>
                       <td>{onScreen(row.happens)}</td>
                       <td>
-                        <span title={row.status}>{publicStatus(row.status)}</span>
+                        <span title={row.status}>
+                            {publicStatus(row.status)}
+                            {notInCutYet.has(row.n)
+                              ? ". Not in the current cut yet"
+                              : ""}
+                          </span>
                       </td>
                       <td>
                         <span title={row.qc}>{publicQc(row.qc)}</span>
