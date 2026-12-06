@@ -121,8 +121,8 @@ function missingClip(cell: BoardCell): string {
 }
 
 // Shots whose current take is not in the current cut yet: no "Watch in the
-// current cut" link.
-const notInCutYet = new Set(["16"]);
+// current cut" link. None now.
+const notInCutYet = new Set<string>();
 
 const signedOff = boardRows.filter(
   (row) => row.status === "Locked (Captain, on the team's behalf)",
@@ -168,19 +168,20 @@ const retrying = boardRows.filter(
       <h2 id="current-cut">Watch the current cut</h2>
 
       <p>
-        This is the current cut of the film, 5 minutes 26 seconds long. It is
-        the 6 November 2026 cut, version v41, which adds shot 16e: Rustboy
-        lies back on the wet rock a short way from the nest, with the
-        storm-petrel on its nest, and the picture is almost still. It comes
-        about 3 minutes 19 seconds into the cut.
+        This is the current cut of the film, 5 minutes 25 seconds long. It is
+        the 6 December 2026 cut, version v42. It swaps in the signed-off take
+        of shot 16: a storm-petrel pecks a copper flake from Rustboy's chest
+        plate and flies off with it. Shot 16e, where Rustboy lies back on the
+        wet rock a short way from the nest, now comes about 3 minutes 18
+        seconds into the cut.
         Any shot below without a clip of its own can be seen here. Earlier cuts
         are no longer current.
       </p>
 
       <figure>
-        <video controls src="https://media.rustboy.ai/clips/ship/RUSTBOY_PROGRESS_CUT_FACE_SAFE_2026-11-06-mix-v41.r1.mp4"></video>
+        <video controls src="https://media.rustboy.ai/clips/ship/RUSTBOY_PROGRESS_CUT_FACE_SAFE_2026-12-06-mix-v42.r1.mp4"></video>
         <figcaption>
-          MIX_v41 · 5:26 (326.500 s) · -21.6 LUFS · file fingerprint (MD5) 96263da9…
+          MIX_v42 · 5:25 (325.500 s) · -21.6 LUFS · file fingerprint (MD5) 738cd95e…
         </figcaption>
       </figure>
 
@@ -224,7 +225,7 @@ const retrying = boardRows.filter(
           behalf)”. The Captain makes that call for the team when the day's
           review ends with no objection. Shot 16 was signed off by the
           Captain on the team's behalf and can still be changed. That take
-          is not in the current cut yet.
+          is in the current cut.
         </li>
         <li>
           <strong>Passed check, not signed off yet.</strong> The shot passed
