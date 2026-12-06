@@ -16,6 +16,12 @@ const STATUS_LABEL = {
   "Locked (Captain, on the team's behalf)": "Signed off",
   "QC passed, not yet locked": "Passed check, not signed off yet",
   "Status under review": "Sign-off being confirmed",
+  "LOCK, Captain decision, Jared may override":
+    "Signed off (Captain's decision, Jared may override). Not in the current cut yet",
+  "r3 FAIL, stopped, r4 spec ready":
+    "Third try failed and stopped. Fourth try is specified",
+  "r2 QC HOLD, retry Dec 6":
+    "Second try on hold after the check. Retry planned for 6 December",
 } as const;
 
 const QC_LABEL = {
@@ -116,8 +122,14 @@ function missingClip(cell: BoardCell): string {
   return "Not online yet";
 }
 
+// Shots whose current take is not in the current cut yet: no "Watch in the
+// current cut" link.
+const notInCutYet = new Set(["16"]);
+
 const signedOff = boardRows.filter(
-  (row) => row.status === "Locked (Captain, on the team's behalf)",
+  (row) =>
+    row.status === "Locked (Captain, on the team's behalf)" ||
+    row.status === "LOCK, Captain decision, Jared may override",
 ).length;
 const passed = boardRows.filter(
   (row) => row.status === "QC passed, not yet locked",
@@ -125,13 +137,18 @@ const passed = boardRows.filter(
 const confirming = boardRows.filter(
   (row) => row.status === "Status under review",
 ).length;
+const retrying = boardRows.filter(
+  (row) =>
+    row.status === "r3 FAIL, stopped, r4 spec ready" ||
+    row.status === "r2 QC HOLD, retry Dec 6",
+).length;
 ---
 
 <BaseLayout title="The storyboard" description={description}>
   <div class="wrap">
     <PageHeader title="The storyboard">
       <p class="board-byline">
-        <em>Team Rust Boy AI · updated 4 December 2026</em>
+        <em>Team Rust Boy AI · updated 5 December 2026</em>
       </p>
     </PageHeader>
 
@@ -203,13 +220,16 @@ const confirming = boardRows.filter(
         place.
       </p>
 
-      <p><strong>Status.</strong> Each shot is in one of three states.</p>
+      <p><strong>Status.</strong> Each shot is in one of four states.</p>
       <ul>
         <li>
           <strong>Signed off.</strong> Approved on the team's behalf. It can
           still be reopened. The record reads “Locked (Captain, on the team's
           behalf)”. The Captain makes that call for the team when the day's
-          review ends with no objection.
+          review ends with no objection. One shot, 16, reads “LOCK, Captain
+          decision, Jared may override”: the Captain made that call on the
+          team's behalf, and Jared may reverse it. That take is not in the
+          current cut yet.
         </li>
         <li>
           <strong>Passed check, not signed off yet.</strong> The shot passed
@@ -222,6 +242,13 @@ const confirming = boardRows.filter(
           shot's sign-off record, so we are not calling it signed off. The
           record reads “Status under review”.
         </li>
+        <li>
+          <strong>New try failed or on hold.</strong> A new version of the shot
+          was tried and did not pass, or is on hold. The shot in the current cut
+          is unchanged. The records read “r3 FAIL, stopped, r4 spec ready” and
+          “r2 QC HOLD, retry Dec 6”. The number after “r” is the try. A spec is
+          the written plan for the next try.
+        </li>
       </ul>
 
       <p>
@@ -233,8 +260,8 @@ const confirming = boardRows.filter(
 
       <p>
         <strong>Missing pictures.</strong> <em>No still</em> means we have no
-        still frame for that shot. <em>Not online yet</em> means the shot is in
-        the current cut above, but its own clip is not on our media server yet.
+        still frame for that shot. <em>Not online yet</em> means the shot's own
+        still or clip is not on our media server yet.
       </p>
     </div>
 
@@ -244,8 +271,8 @@ const confirming = boardRows.filter(
       <p>
         {boardRows.length} shots, in the order they play: {signedOff} signed off, {
           passed
-        } passed the check and not signed off yet, and {confirming} with its sign-off
-        still being confirmed.
+        } passed the check and not signed off yet, {confirming} with its sign-off
+        still being confirmed, and {retrying} with a new try failed or on hold.
       </p>
 
       <ul class="board-jumps">
@@ -319,7 +346,8 @@ const confirming = boardRows.filter(
                           >
                             Play clip
                           </a>
-                        ) : row.clip === "not online yet" ? (
+                        ) : row.clip === "not online yet" &&
+                          !notInCutYet.has(row.n) ? (
                           <span class="missing">
                             {missingClip(row.clip)}
                             <a href="#current-cut">

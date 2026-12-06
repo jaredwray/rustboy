@@ -454,18 +454,12 @@ export const boardRows: BoardRow[] = [
   },
   {
     n: "16",
-    plate: "kf19i-petrel",
+    plate: "kf19j-petrel",
     happens: "A storm-petrel pecks a copper flake from his chest plate and flies off with it.",
-    status: "QC passed, not yet locked",
-    qc: "Pass",
-    still: {
-      label: "still",
-      href: "https://media.rustboy.ai/stills/ship/kf19i-petrel-mid.r1.png",
-    },
-    clip: {
-      label: "clip",
-      href: "https://media.rustboy.ai/clips/ship/kf19i-petrel.r1.mp4",
-    },
+    status: "LOCK, Captain decision, Jared may override",
+    qc: "Pass with softs",
+    still: "not online yet",
+    clip: "not online yet",
   },
   {
     n: "16b",
@@ -559,7 +553,7 @@ export const boardRows: BoardRow[] = [
     n: "19",
     plate: "kf22n-lee",
     happens: "A squall. Fox, robot and petrel share the same rock shelter out of the wind.",
-    status: "QC passed, not yet locked",
+    status: "r3 FAIL, stopped, r4 spec ready",
     qc: "Pass",
     still: {
       label: "still",
@@ -631,7 +625,7 @@ export const boardRows: BoardRow[] = [
     n: "24",
     plate: "kf27c2-path-open",
     happens: "He holds the scrap clear so the fox can reach high ground.",
-    status: "QC passed, not yet locked",
+    status: "r2 QC HOLD, retry Dec 6",
     qc: "Pass with softs",
     still: {
       label: "still",
