@@ -37,7 +37,7 @@ export const boardRows: BoardRow[] = [
   },
   {
     n: "02",
-    plate: "kf02-awaken-j",
+    plate: "kf02-awaken",
     happens: "On the table, green energy finds him after the strike and his one eye wakes.",
     status: "Status under review",
     qc: "Pass",
@@ -227,7 +227,7 @@ export const boardRows: BoardRow[] = [
   {
     n: "09",
     plate: "kf10l-sag",
-    happens: "Midway, his power dips. He sits with the rain leak, then stands because he can.",
+    happens: "Midway, his power dips. He sits with the rain leak.",
     status: "Locked (Captain, on the team's behalf)",
     qc: "Pass",
     still: {
@@ -522,13 +522,19 @@ export const boardRows: BoardRow[] = [
       "Rustboy lies back on the wet rock, his one green eye lit, a short way from the stick nest. The storm-petrel sits on the nest with a small copper-colored piece at the tip of its bill. The picture is almost still.",
     status: "QC passed, not yet locked",
     qc: "Pass with softs",
-    still: "not online yet",
-    clip: "not online yet",
+    still: {
+      label: "still",
+      href: "https://media.rustboy.ai/stills/ship/2026-12-04/kf20v-nestsettle.r1.png",
+    },
+    clip: {
+      label: "clip",
+      href: "https://media.rustboy.ai/clips/ship/2026-12-04/kf20v-nestsettle.r1.mp4",
+    },
   },
   {
     n: "17",
     plate: "kf20g-nest",
-    happens: "At the nest ledge the flake is given back. Care without owning.",
+    happens: "He lies below the nest ledge. The copper flake lies on the rock nearby.",
     status: "QC passed, not yet locked",
     qc: "Pass with softs",
     still: {
