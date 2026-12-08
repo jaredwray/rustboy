@@ -565,15 +565,15 @@ export const boardRows: BoardRow[] = [
     n: "19",
     plate: "kf22n-lee",
     happens: "A squall. Fox, robot and petrel share the same rock shelter out of the wind.",
-    status: "r4 to r7 own-check FAIL, stopped",
-    qc: "Pass",
+    status: "Locked (Captain, on the team's behalf)",
+    qc: "Pass with softs",
     still: {
       label: "still",
-      href: "https://media.rustboy.ai/stills/ship/2026-10-18/kf22n-lee.r1.png",
+      href: "https://media.rustboy.ai/stills/kf22n-lee-r8b-LOCK-2026-12-07.png",
     },
     clip: {
       label: "clip",
-      href: "https://media.rustboy.ai/clips/ship/2026-10-18/kf22n-lee.r1.mp4",
+      href: "https://media.rustboy.ai/clips/kf22n-lee-r8b-LOCK-2026-12-07.noaudio.mp4",
     },
   },
   {
