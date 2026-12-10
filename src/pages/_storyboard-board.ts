@@ -637,7 +637,7 @@ export const boardRows: BoardRow[] = [
     n: "24",
     plate: "kf27c2-path-open",
     happens: "He holds the scrap clear so the fox can reach high ground.",
-    status: "r3 and r4 QC HOLD, stopped",
+    status: "Locked (Captain, on the team's behalf)",
     qc: "Pass with softs",
     still: {
       label: "still",
@@ -645,7 +645,7 @@ export const boardRows: BoardRow[] = [
     },
     clip: {
       label: "clip",
-      href: "https://media.rustboy.ai/clips/ship/2026-10-18/kf27c2-path-open.r1.mp4",
+      href: "https://media.rustboy.ai/clips/kf27c2-path-open-r11t-LOCK-2026-12-10.noaudio.mp4",
     },
   },
   {
