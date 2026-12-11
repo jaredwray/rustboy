@@ -641,7 +641,7 @@ export const boardRows: BoardRow[] = [
     qc: "Pass with softs",
     still: {
       label: "still",
-      href: "https://media.rustboy.ai/stills/ship/2026-10-18/kf27c2-path-open.r1.png",
+      href: "https://media.rustboy.ai/stills/kf27c2-path-open-r11t-lastframe-LOCK-2026-12-11.png",
     },
     clip: {
       label: "clip",
