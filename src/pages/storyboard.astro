@@ -16,10 +16,6 @@ const STATUS_LABEL = {
   "Locked (Captain, on the team's behalf)": "Signed off",
   "QC passed, not yet locked": "Passed check, not signed off yet",
   "Status under review": "Sign-off being confirmed",
-  "r4 to r7 own-check FAIL, stopped":
-    "Fourth to seventh tries failed our own check on 6 December. Stopped for now",
-  "r3 and r4 QC HOLD, stopped":
-    "Third and fourth tries on hold after the check on 6 December. Stopped for now",
 } as const;
 
 const QC_LABEL = {
@@ -133,11 +129,6 @@ const passed = boardRows.filter(
 const confirming = boardRows.filter(
   (row) => row.status === "Status under review",
 ).length;
-const retrying = boardRows.filter(
-  (row) =>
-    row.status === "r4 to r7 own-check FAIL, stopped" ||
-    row.status === "r3 and r4 QC HOLD, stopped",
-).length;
 ---
 
 <BaseLayout title="The storyboard" description={description}>
@@ -219,7 +210,7 @@ const retrying = boardRows.filter(
         place.
       </p>
 
-      <p><strong>Status.</strong> Each shot is in one of four states.</p>
+      <p><strong>Status.</strong> Each shot is in one of three states.</p>
       <ul>
         <li>
           <strong>Signed off.</strong> Approved on the team's behalf. It can
@@ -239,15 +230,6 @@ const retrying = boardRows.filter(
           <strong>Sign-off being confirmed.</strong> We are still checking this
           shot's sign-off record, so we are not calling it signed off. The
           record reads “Status under review”.
-        </li>
-        <li>
-          <strong>New try failed or on hold.</strong> A new version of the shot
-          was tried and did not pass, or is on hold. The shot in the current cut
-          is unchanged. The records read “r4 to r7 own-check FAIL, stopped” and
-          “r3 and r4 QC HOLD, stopped”. The number after “r” is the try. On
-          hold means the quality check did not accept the try, and the team did
-          not sign it off. An own-check fail means the team failed the try
-          itself and did not send it to the quality check.
         </li>
       </ul>
 
@@ -271,8 +253,8 @@ const retrying = boardRows.filter(
       <p>
         {boardRows.length} shots, in the order they play: {signedOff} signed off, {
           passed
-        } passed the check and not signed off yet, {confirming} with its sign-off
-        still being confirmed, and {retrying} with a new try failed or on hold.
+        } passed the check and not signed off yet, and {confirming} with its
+        sign-off still being confirmed.
       </p>
 
       <ul class="board-jumps">
