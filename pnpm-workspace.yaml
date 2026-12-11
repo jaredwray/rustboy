@@ -16,6 +16,14 @@ overrides:
   # CVE-2026-140009 affects that release.
   # Keep ws at 8.23.0.
   "miniflare@5.20261123.1-beta>ws@8.21.0": 8.23.0
+  # wrangler@4.168.0 depends on undici@7.30.2 exactly.
+  # miniflare@5.20261123.1-beta depends on undici@7.30.2 exactly.
+  # @cloudflare/workers-utils@0.57.0 depends on undici@7.30.2 exactly.
+  # CVE-2026-133890 and related defects affect that release.
+  # Keep undici 7 at 7.30.5.
+  "wrangler@4.168.0>undici@7.30.2": 7.30.5
+  "miniflare@5.20261123.1-beta>undici@7.30.2": 7.30.5
+  "@cloudflare/workers-utils@0.57.0>undici@7.30.2": 7.30.5
   # vite 8.3.8 depends on rolldown 1.2.19.
   # That package adds @emnapi/runtime 2.0.0-beta.2.
   # @astrojs/astro2tsx keeps @emnapi/core at 1.11.3.
