@@ -14,8 +14,9 @@ allowBuilds:
 overrides:
   # miniflare@5.20261123.1-beta (via wrangler) depends on ws@8.21.0.
   # CVE-2026-140009 affects that release.
-  # Keep ws at 8.23.0.
-  "miniflare@5.20261123.1-beta>ws@8.21.0": 8.23.0
+  # CVE-2026-162250, CVE-2026-162251, CVE-2026-162252, and CVE-2026-162253 affect ws 8.23.0.
+  # Keep ws at 8.23.4.
+  "miniflare@5.20261123.1-beta>ws@8.21.0": 8.23.4
   # wrangler@4.168.0 depends on undici@7.30.2 exactly.
   # miniflare@5.20261123.1-beta depends on undici@7.30.2 exactly.
   # @cloudflare/workers-utils@0.57.0 depends on undici@7.30.2 exactly.
